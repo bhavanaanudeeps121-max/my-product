@@ -16,6 +16,7 @@ The user pastes any long block of text into a textbox. The backend sends it to a
 - **No user accounts/login** — the tool is session-based; you paste text and get a summary immediately. Adding auth would take significantly longer to build and the core value (quick summarization) doesn't require saving history.
 - **No file upload support** — only plain text paste is supported. Supporting PDFs/docs would require additional parsing libraries and wasn't necessary to solve the core problem.
 - **No summary history/saving** — summaries aren't stored anywhere. This keeps the app simple and avoids needing a database for an assignment-scoped tool.
+- **No rate limiting** — not implemented since this is a low-traffic personal tool for an assignment; would add this before any real-world/public launch to control API costs.
 
 ## Monthly Cost Calculation
 Model: openai/gpt-4o-mini
