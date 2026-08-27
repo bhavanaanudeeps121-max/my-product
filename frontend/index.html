@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>My Product</title></head>
+<body>
+  <textarea id="input" placeholder="Paste your input..."></textarea>
+  <button id="submit">Generate</button>
+  <div id="loading" style="display:none">Loading...</div>
+  <div id="error" style="color:red"></div>
+  <pre id="output"></pre>
+
+  <script>
+    const BACKEND_URL = "http://localhost:3000"; // update after deploy
+
+    document.getElementById('submit').onclick = async () => {
+      const input = document.getElementById('input').value;
+      const output = document.getElementById('output');
+      const errorEl = document.getElementById('error');
+      const loading = document.getElementById('loading');
+      output.textContent = '';
+      errorEl.textContent = '';
+      if (!input.trim()) { errorEl.textContent = 'Please enter something.'; return; }
+
+      loading.style.display = 'block';
+      try {
+        const res = await fetch(`${BACKEND_URL}/api/generate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ input })
+        });
+        if (!res.ok) throw new Error('Backend error');
+        const data = await res.json();
+        output.textContent = data.result;
+      } catch (e) {
+        errorEl.textContent = 'Something went wrong. Try again.';
+      } finally {
+        loading.style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>
